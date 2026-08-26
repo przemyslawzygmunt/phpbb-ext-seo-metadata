@@ -209,6 +209,7 @@ class helper
 						// 	'@type' => 'Comment',
 						// 	'identifier' => '',
 						// 	'text' => '',
+						//	'datePublished' => '',
 						// 	'author' => [
 						// 		'@type' => 'Person',
 						// 		'name' => '',
@@ -249,7 +250,10 @@ class helper
 					$this->metadata['open_graph']['og:description'] = $value;
 					$this->metadata['twitter_cards']['twitter:description'] = $value;
 					$this->metadata['json_ld']['description'] = $value;
-					$this->metadata['json_ld']['text'] = $value;
+				break;
+
+				case 'text':
+					$this->metadata['json_ld']['text'] = $this->clean_post_data($value);
 				break;
 
 				case 'image':
@@ -314,12 +318,18 @@ class helper
 							'@type' => 'Comment',
 							'identifier' => '',
 							'text' => '',
+							'datePublished' => '',
 							'author' => [
 								'@type' => 'Person',
 								'name' => '',
 								'url' => ''
 							]
 						];
+
+						if (isset($value['date']))
+						{
+							$data['datePublished'] = date('c', (int) $value['date']);
+						}
 
 						if (isset($value['author']['name']))
 						{
